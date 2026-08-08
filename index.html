@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amrutha Travel Bus</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(10, 35, 70, 0.65),
+                    rgba(20, 80, 140, 0.65)
+                ),
+                linear-gradient(135deg, #dff3ff, #b8dfff);
+
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        /* Main Header */
+
+        .header {
+            max-width: 950px;
+            margin: auto;
+
+            background: linear-gradient(
+                135deg,
+                #0757b8,
+                #168eea
+            );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 38px;
+            letter-spacing: 1px;
+        }
+
+        /* Search Box */
+
+        .container {
+            max-width: 950px;
+            margin: 25px auto;
+
+            background: rgba(255, 255, 255, 0.97);
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.20);
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #123b63;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+
+            margin-top: 18px;
+
+            font-weight: bold;
+
+            color: #183b5c;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 7px;
+
+            border: 1px solid #c8d5e2;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #168eea;
+
+            box-shadow:
+                0 0 5px rgba(22, 142, 234, 0.3);
+        }
+
+        /* Search Button */
+
+        .search-btn {
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 25px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: linear-gradient(
+                135deg,
+                #0757b8,
+                #168eea
+            );
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .search-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Results */
+
+        #results {
+            margin-top: 30px;
+        }
+
+        .result-title {
+            text-align: center;
+
+            color: #123b63;
+
+            margin-bottom: 20px;
+        }
+
+        /* Bus Card */
+
+        .bus-card {
+            background: white;
+
+            border: 1px solid #d9e2ec;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            margin-top: 18px;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .bus-card h3 {
+            color: #0757b8;
+
+            margin-top: 0;
+
+            font-size: 22px;
+        }
+
+        .bus-info {
+            line-height: 1.8;
+
+            color: #333;
+        }
+
+        .book-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            margin-top: 10px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #159447;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .book-btn:hover {
+            background: #117b3b;
+        }
+
+        .message {
+            text-align: center;
+
+            color: #c0392b;
+
+            font-weight: bold;
+
+            padding: 15px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .header {
+                padding: 28px 15px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🚌 Amrutha Travels</h1>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="container">
+
+        <h2>Search Buses</h2>
+
+        <label for="from">
+            From
+        </label>
+
+        <input
+            type="text"
+            id="from"
+            placeholder="Enter starting city"
+        >
+
+
+        <label for="to">
+            To
+        </label>
+
+        <input
+            type="text"
+            id="to"
+            placeholder="Enter destination"
+        >
+
+
+        <label for="date">
+            Journey Date
+        </label>
+
+        <input
+            type="date"
+            id="date"
+        >
+
+
+        <button
+            class="search-btn"
+            onclick="searchBuses()"
+        >
+            🔎 Search Buses
+        </button>
+
+
+        <!-- BUS RESULTS -->
+
+        <div id="results"></div>
+
+    </div>
+
+
+    <script>
+
+        function searchBuses() {
+
+            let from =
+                document.getElementById("from").value.trim();
+
+            let to =
+                document.getElementById("to").value.trim();
+
+            let date =
+                document.getElementById("date").value;
+
+            let results =
+                document.getElementById("results");
+
+
+            /* Check fields */
+
+            if (from === "" || to === "" || date === "") {
+
+                results.innerHTML = `
+                    <div class="message">
+                        Please enter From, To and Journey Date.
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            /* Format date */
+
+            let selectedDate =
+                new Date(date);
+
+            let formattedDate =
+                selectedDate.toLocaleDateString("en-IN");
+
+
+            /* Show buses */
+
+            results.innerHTML = `
+
+                <h2 class="result-title">
+                    🚌 Available Buses
+                </h2>
+
+                <p style="text-align:center;">
+                    <b>${from}</b>
+                    →
+                    <b>${to}</b>
+                    <br>
+                    Journey Date:
+                    <b>${formattedDate}</b>
+                </p>
+
+
+                <!-- BUS 1 -->
+
+                <div class="bus-card">
+
+                    <h3>
+                        🚌 Amrutha Express
+                    </h3>
+
+                    <div class="bus-info">
+
+                        <b>From:</b> ${from}<br>
+
+                        <b>To:</b> ${to}<br>
+
+                        <b>Departure:</b> 06:00 AM<br>
+
+                        <b>Arrival:</b> 11:00 AM<br>
+
+                        <b>Ticket Price:</b> ₹450<br>
+
+                        <b>Seats:</b> Available
+
+                    </div>
+
+                    <button
+                        class="book-btn"
+                        onclick="bookBus('Amrutha Express')"
+                    >
+                        Book Now
+                    </button>
+
+                </div>
+
+
+                <!-- BUS 2 -->
+
+                <div class="bus-card">
+
+                    <h3>
+                        🚌 Amrutha Super Luxury
+                    </h3>
+
+                    <div class="bus-info">
+
+                        <b>From:</b> ${from}<br>
+
+                        <b>To:</b> ${to}<br>
+
+                        <b>Departure:</b> 09:30 AM<br>
+
+                        <b>Arrival:</b> 02:30 PM<br>
+
+                        <b>Ticket Price:</b> ₹550<br>
+
+                        <b>Seats:</b> Available
+
+                    </div>
+
+                    <button
+                        class="book-btn"
+                        onclick="bookBus('Amrutha Super Luxury')"
+                    >
+                        Book Now
+                    </button>
+
+                </div>
+
+
+                <!-- BUS 3 -->
+
+                <div class="bus-card">
+
+                    <h3>
+                        🚌 Amrutha AC Sleeper
+                    </h3>
+
+                    <div class="bus-info">
+
+                        <b>From:</b> ${from}<br>
+
+                        <b>To:</b> ${to}<br>
+
+                        <b>Departure:</b> 09:00 PM<br>
+
+                        <b>Arrival:</b> 05:00 AM<br>
+
+                        <b>Ticket Price:</b> ₹750<br>
+
+                        <b>Seats:</b> Available
+
+                    </div>
+
+                    <button
+                        class="book-btn"
+                        onclick="bookBus('Amrutha AC Sleeper')"
+                    >
+                        Book Now
+                    </button>
+
+                </div>
+
+            `;
+        }
+
+
+        /* Book button */
+
+        function bookBus(busName) {
+
+            alert(
+                "You selected " +
+                busName +
+                " 🚌"
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
